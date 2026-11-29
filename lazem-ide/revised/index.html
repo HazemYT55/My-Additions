@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lazem IDE - code in your browser</title>
+<link rel="stylesheet" href="https://hazemyt55.github.io/The-Lazem-IDE/styles.css">
+<meta name="description" content="A browser code editor that runs HTML, CSS and JS with a live preview.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%236d28d9%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EL%3C/text%3E%3C/svg%3E">
+<style>
+/* Proposed fix: on narrow screens let the editor header wrap so Rename, Download and Delete stay reachable */
+.editor-head{flex-wrap:wrap;row-gap:6px}
+.editor-head-actions{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+@media (max-width:520px){.editor-head-actions{width:100%;margin-inline-start:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="https://hazemyt55.github.io/The-Lazem-IDE/logo.jpg" alt="The Lazem IDE logo" class="logo">
+    <div>
+      <h1>The Lazem IDE</h1>
+      <p class="tagline">Write and run code in your browser - your files are stored locally</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="runBtn" class="btn btn-run" title="Run (Ctrl+Enter)">&#9654; Run</button>
+    <button id="resetBtn" class="btn btn-ghost">Reset project</button>
+  </div>
+</header>
+
+<div class="honesty" id="honestyBar">
+  HTML, CSS and JavaScript run for real right here in a sandbox. Files with other extensions are
+  editable, but running them needs a compiler or interpreter this browser IDE does not have - the
+  editor will say so instead of pretending. Your files are stored locally; code you run in the
+  preview can still make network requests if the sandboxed browser allows them.
+</div>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span>Files</span>
+      <button id="newFileBtn" class="btn btn-small" title="New file">+ New</button>
+    </div>
+    <ul id="fileList" class="file-list"></ul>
+  </aside>
+
+  <section class="editor-pane">
+    <div class="editor-head">
+      <span id="currentFileName" class="current-file">-</span>
+      <span id="fileStatus" class="file-status"></span>
+      <span id="saveStatus" class="save-status"></span>
+      <span class="editor-head-actions">
+        <button id="renameBtn" class="btn btn-small">Rename</button>
+        <button id="downloadBtn" class="btn btn-small">Download</button>
+        <button id="deleteBtn" class="btn btn-small btn-danger">Delete</button>
+      </span>
+    </div>
+    <div class="editor-wrap">
+      <pre id="lineNumbers" class="line-numbers">1</pre>
+      <div class="editor-code">
+        <pre id="highlight" class="highlight" aria-hidden="true"></pre>
+        <textarea id="editor" class="editor" spellcheck="false" wrap="off"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="output-pane">
+    <div class="tabs">
+      <button class="tab active" data-tab="preview">Preview</button>
+      <button class="tab" data-tab="console">Console</button>
+    </div>
+    <div class="tab-panel" id="previewPanel">
+      <iframe id="preview" sandbox="allow-scripts" title="Preview"></iframe>
+      <div class="preview-empty" id="previewEmpty">Press Run to see your page or app here.</div>
+    </div>
+    <div class="tab-panel hidden" id="consolePanel">
+      <div id="consoleOut" class="console-out"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Your code is stored in this browser's localStorage on this device only. Auto-saves as you type.
+  Previewed code runs in a sandbox but can make network requests if it wants to.
+</footer>
+<script src="https://hazemyt55.github.io/The-Lazem-IDE/app.js"></script>
+</body>
+</html>
