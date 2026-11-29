@@ -1,0 +1,1 @@
+# MiniTerm uses only Python's built-in Tkinter. No pip packages needed.
